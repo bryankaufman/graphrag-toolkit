@@ -1,0 +1,16 @@
+# Core dependencies for GraphRAG Toolkit
+fuzzywuzzy>=0.18.0
+python-Levenshtein>=0.12.0
+jsonschema>=4.0.0
+click>=8.0.0
+typing-extensions>=4.0.0
+
+# Data processing and analysis
+pandas>=1.5.0
+numpy>=1.21.0
+
+# File compression and I/O
+zipfile-deflate64>=0.2.0
+
+# Optional: Performance optimizations
+# rapidfuzz>=2.0.0  # Alternative to fuzzywuzzy with better performance

@@ -1,0 +1,72 @@
+{
+  "project": {
+    "name": "Medical Protocols GraphRAG",
+    "version": "1.0.0",
+    "description": "Medical protocol variance resolution with GraphRAG integration"
+  },
+  "data_sources": {
+    "entities_file": "data/medical_entities.json",
+    "relationships_file": "data/medical_relationships.json",
+    "variance_mappings": "data/protocol_variance_mappings.json",
+    "protocols_file": "data/medical_protocols.json"
+  },
+  "variance_resolution": {
+    "fuzzy_threshold": 60,
+    "confidence_levels": {
+      "high": 85,
+      "medium": 60,
+      "low": 40
+    },
+    "strategies": [
+      "exact_variance",
+      "fuzzy_match", 
+      "entity_match",
+      "semantic_components"
+    ],
+    "medical_specialties": {
+      "radiology": {
+        "ultrasound": ["cardiac", "abdominal", "pelvic", "vascular"],
+        "ct": ["contrast", "non-contrast", "angiography"],
+        "mri": ["brain", "spine", "musculoskeletal", "cardiac"]
+      },
+      "cardiology": {
+        "echocardiography": ["transthoracic", "transesophageal", "stress"],
+        "catheterization": ["diagnostic", "interventional"]
+      }
+    }
+  },
+  "graphrag_settings": {
+    "entity_deduplication": true,
+    "relationship_validation": true,
+    "export_format": "json",
+    "sync_mode": "file_based",
+    "medical_ontologies": {
+      "use_snomed": true,
+      "use_loinc": true,
+      "use_radlex": true,
+      "cpt_integration": true
+    }
+  },
+  "sharing": {
+    "export_directory": "shared/medical-exports",
+    "import_directory": "shared/medical-imports",
+    "auto_sync": false,
+    "version_control": true,
+    "hipaa_compliant": true,
+    "anonymize_exports": true
+  },
+  "validation": {
+    "required_fields": ["protocol_name", "cpt_code", "clinical_indication"],
+    "medical_validation": {
+      "validate_cpt_codes": true,
+      "validate_anatomical_terms": true,
+      "validate_procedure_names": true
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": "logs/medical_graphrag.log",
+    "audit_trail": true
+  }
+}

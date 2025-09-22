@@ -1,0 +1,39 @@
+{
+  "export_date": "2025-09-21T20:44:39.853040",
+  "total_entities": 921,
+  "total_relationships": 1772,
+  "entity_types": [
+    "billing_code",
+    "issuing_organization",
+    "ultrasound_protocol",
+    "required_measurement",
+    "anatomical_structure"
+  ],
+  "relationship_types": [
+    "MEASURES",
+    "VARIANT_OF",
+    "USES_CPT_CODE",
+    "EXAMINES",
+    "ISSUED_BY"
+  ],
+  "sync_status": {
+    "total_entities": 921,
+    "total_relationships": 1772,
+    "sync_status_distribution": {
+      "synced": 143,
+      "unknown": 778
+    },
+    "recent_operations": [
+      {
+        "operation_id": "7b5352ec-436d-4bd6-9532-3b6c3f74f426",
+        "operation_type": "batch_ingest",
+        "entity_count": 921,
+        "status": "failed",
+        "started_at": "2025-09-21T20:44:39.693748",
+        "completed_at": "2025-09-21T20:44:39.698001"
+      }
+    ],
+    "last_sync": "2025-09-21T20:44:39.698001",
+    "connector_status": "operational"
+  }
+}

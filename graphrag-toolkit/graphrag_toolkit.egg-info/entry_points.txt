@@ -1,0 +1,3 @@
+[console_scripts]
+graphrag-toolkit = graphrag_toolkit.cli.main:main
+grt = graphrag_toolkit.cli.main:main
